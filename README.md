@@ -4,4 +4,14 @@
 
 首次部署前，在 GitHub 儲存庫的 Settings → Pages → Build and deployment 將 Source 設為 GitHub Actions。推送 main 或在 Actions 手動執行 Deploy Pages 即可部署。
 
-目前為旋轉墨晶測試場景。src/scene 預留給場景與 Shader，src/gameplay 放揮毫引靈與九宮對戰，src/data 放精怪與五行 JSON，src/ui 放介面與 HUD。角色與墨寵去背圖放在 public/assets。
+## 山水定鏡
+
+在湖面或山景上拖曳可查看視差，放手後自動回正。點選右上角 FPS 切換幀率顯示。「揮毫引靈」目前僅顯示提示。
+
+- `src/scene/InkSky.js` 生成天空、日暈及週期性雜訊。`InkMountains.js` 以四張 CanvasTexture 繪製山林、塔和飛鳥，以 Shader 合成流霧。
+- `InkWater.js` 使用同一份山景渲染結果製作湖面倒影。`InkPine.js` 繪製近景松枝，`AmbientParticles.js` 以一次繪製呈現 48 顆靈光。
+- `CameraRig.js` 處理呼吸與指標拖曳。`src/ui/HudOverlay.js` 管理介面及幀率顯示。
+
+渲染目標為每秒 60 幀，像素比最高 2，總畫素上限約 240 萬。若三秒內不足 150 幀，逐步降低高密度螢幕的渲染解析度。頁面隱藏時停止繪製。實際幀率及發熱需在目標裝置上測試。
+
+後續玩法、資料與角色素材分別放在 `src/gameplay/`、`src/data/`、`public/assets/`。
