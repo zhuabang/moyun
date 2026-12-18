@@ -163,6 +163,7 @@ export function makeMountains(shared, aspect, random) {
       varying vec2 vUv;
       uniform sampler2D noiseMap, layer0, layer1, layer2, layer3;
       uniform vec2 offset, sun;
+      uniform vec3 phase;
       uniform float time, aspect;
       ${sky}
       vec3 ridge(vec3 base, sampler2D ink, float depth, float speed) {
@@ -181,14 +182,21 @@ export function makeMountains(shared, aspect, random) {
         vec3 result = mix(base,color,mark.a);
         float veil = 1.-smoothstep(.0,.14,abs(p.y-(.27-depth*.23)+.12*(fog-.5)));
         float mist = smoothstep(.29,.74,fog)*(bank*.6+veil*.82)*(1.-depth);
-        return mix(result,vec3(1.,.95,.82),mist);
+        vec3 air = mix(vec3(1.,.95,.82),vec3(.84,.97,1.),phase.y);
+        return mix(result,air,mist);
       }
       void main() {
         vec3 color = paintSky(vUv);
+        float high = smoothstep(.42,1.06,vUv.y);
+        color = color*phase.x*mix(vec3(1.),vec3(.115,.23,.34),high)
+          + phase.y*mix(color,vec3(.82,.93,.93),.38)
+          + phase.z*color*mix(vec3(.43,.50,.68),vec3(.04,.09,.19),high);
         color = ridge(color,layer0,.10,.0012);
         color = ridge(color,layer1,.33,-.002);
         color = ridge(color,layer2,.62,.003);
         color = ridge(color,layer3,1.,-.004);
+        color = mix(color,vec3(.71,.85,.88),phase.y*.18);
+        color *= mix(vec3(1.),vec3(.48,.64,.82),phase.z);
         gl_FragColor = vec4(color,1.);
       }
     `,

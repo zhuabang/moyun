@@ -1,0 +1,7 @@
+[
+ {"id":"dragon","name":"青鱗墨龍","race":"龍族","element":"木","rarity":"天品","keywords":["龍","墨龍","青龍"],"radicals":["氵","水","雨"],"lore":"一筆江潮起，青鱗入九霄。","palette":["#145755","#71e5bf"]},
+ {"id":"fox","name":"九尾青狐","race":"狐族","element":"水","rarity":"靈品","keywords":["狐","青狐","九尾"],"radicals":["犭","瓜"],"lore":"九尾拂溪月，花間不見蹤。","palette":["#265684","#91e1ff"]},
+ {"id":"turtle","name":"玄墨靈龜","race":"玄甲族","element":"土","rarity":"玄品","keywords":["龜","靈龜","玄武"],"radicals":["甲","田"],"lore":"負山眠古渡，萬載聽松風。","palette":["#5e502d","#edcc76"]},
+ {"id":"bird","name":"赤羽朱雀","race":"羽族","element":"火","rarity":"天品","keywords":["雀","朱雀","鳳"],"radicals":["火","灬","隹","羽"],"lore":"赤羽燃霞影，長鳴破曉雲。","palette":["#a53522","#ffaf54"]},
+ {"id":"bai","name":"白澤幼獸","race":"瑞獸族","element":"金","rarity":"靈品","keywords":["白","澤","白澤"],"radicals":["日","王","金"],"lore":"玉角沾清露，踏雪識千靈。","palette":["#494469","#dabfff"]}
+]

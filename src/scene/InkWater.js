@@ -10,6 +10,7 @@ export function makeWater(shared, reflection) {
       varying vec2 vUv;
       uniform sampler2D landscape, noiseMap;
       uniform vec2 sun, offset;
+      uniform vec3 phase;
       uniform float time, aspect;
 
       vec2 slope(vec2 p) {
@@ -38,7 +39,8 @@ export function makeWater(shared, reflection) {
         col = mix(col,vec3(1.,.70,.35),glow*.43);
         col += vec3(1.,.86,.55)*flash*1.02*exp(-path*path*.32);
         col += vec3(1.,.91,.72)*smoothstep(.32,.46,normal.y)*.42;
-        return col;
+        vec3 night = col*vec3(.24,.42,.68)+flash*vec3(.15,.32,.45)*exp(-path*path);
+        return mix(mix(col,col*.8+vec3(.13,.18,.20),phase.y),night,phase.z);
       }
       void main() {
         float horizon = .48+offset.y;

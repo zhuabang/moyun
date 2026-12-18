@@ -16,6 +16,7 @@ const reflection = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false })
 const random = THREE.MathUtils.seededRandom
 random(508)
 const shared = {
+  phase: { value: new THREE.Vector3(1,0,0) },
   offset: { value: rig.offset },
   aspect: { value: 1 },
   ratio: { value: 1 },
@@ -71,15 +72,18 @@ function trackPerformance(ms) {
 
 let last = 0
 let nextFrame = 0
-document.addEventListener('visibilitychange', () => {
+function resetSampling() {
   sampleStart = performance.now()
   frames = 0
-})
+}
+document.addEventListener('visibilitychange', resetSampling)
+document.addEventListener('close', resetSampling, true)
 renderer.setAnimationLoop(ms => {
-  if (document.hidden || ms + .5 < nextFrame || !mountains) return
+  if (hud.paused || document.hidden || ms + .5 < nextFrame || !mountains) return
   nextFrame = Math.max(nextFrame + 1000 / 60, ms + 8)
   const dt = Math.min(.05, (ms - last) / 1000)
   last = ms
+  shared.phase.value.lerp(hud.phase, 1 - Math.exp(-dt * 3))
   shared.time.value += dt
   rig.update(shared.time.value, dt)
   pine.position.set(

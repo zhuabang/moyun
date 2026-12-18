@@ -1,3 +1,5 @@
+import { Vector3 } from 'three'
+import { makeScroll } from './Scroll.js'
 function brush(canvas) {
   const ctx = canvas.getContext('2d')
   for (let i=0;i<750;i++) {
@@ -13,10 +15,13 @@ function brush(canvas) {
 }
 
 export function makeHud() {
+  const scroll = makeScroll()
+  const phase = new Vector3(1,0,0)
+  let hour = 0
   const hud = document.createElement('main')
   hud.innerHTML = `
     <header><h1>墨蘊</h1><p>天地為紙，揮毫引靈</p></header>
-    <button id="fps" aria-label="顯示幀率" aria-pressed="false">FPS</button>
+    <nav><button id="hour" aria-label="切換時辰">時辰</button><button id="fps" aria-label="顯示幀率" aria-pressed="false">FPS</button></nav><button id="album">墨卷</button>
     <div class="action">
       <output aria-live="polite"></output>
       <button id="summon"><canvas width="500" height="144" aria-hidden="true"></canvas>
@@ -26,15 +31,38 @@ export function makeHud() {
   document.body.append(hud)
   brush(hud.querySelector('canvas'))
   const message = hud.querySelector('output')
+  const logo = new Image()
+  logo.alt = '墨蘊'
+  logo.onload = () => hud.querySelector('header').replaceChildren(logo)
+  logo.src = `${import.meta.env.BASE_URL}assets/logo-moyun.png`
+  hud.querySelector('#summon').onclick = scroll.write
+  hud.querySelector('#album').onclick = scroll.book
   let timer
-  hud.querySelector('#summon').onclick = () => {
-    message.textContent = '揮毫畫布待啟用'
+  hud.querySelector('#hour').onclick = () => {
+    hour = (hour+1)%3
+    phase.set(0,0,0).setComponent(hour,1)
+    message.textContent = ['深暮','晨霧','夜墨'][hour]
     clearTimeout(timer)
-    timer = setTimeout(() => { message.textContent = '' }, 1800)
+    timer = setTimeout(() => { message.textContent = '' }, 1300)
   }
-
+  const paper = document.createElement('canvas')
+  paper.width = paper.height = 256
+  const ctx = paper.getContext('2d')
+  for (let i=0;i<3800;i++) {
+    const x = Math.random()*256, y = Math.random()*256
+    ctx.strokeStyle = i%2 ? '#40280c17' : '#ffffde38'
+    ctx.beginPath()
+    ctx.moveTo(x,y)
+    ctx.lineTo(x+Math.random()*8-4,y+Math.random()*6-3)
+    ctx.stroke()
+  }
+  document.body.style.setProperty('--paper','url('+paper.toDataURL()+')')
   const fps = hud.querySelector('#fps')
   let visible = false, start = 0, count = 0
+  scroll.dialog.onclose = () => {
+    start = performance.now()
+    count = 0
+  }
   fps.onclick = () => {
     visible = !visible
     fps.setAttribute('aria-pressed',String(visible))
@@ -43,6 +71,8 @@ export function makeHud() {
     count = 0
   }
   return {
+    phase,
+    get paused() { return scroll.dialog.open },
     frame(ms) {
       if (!visible) return
       count++
