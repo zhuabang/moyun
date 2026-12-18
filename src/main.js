@@ -1,3 +1,4 @@
+import { makeSceneManager } from './core/sceneManager.js'
 import * as THREE from 'three'
 import { CameraRig } from './scene/CameraRig.js'
 import { makeNoise } from './scene/InkSky.js'
@@ -24,6 +25,7 @@ const shared = {
   sun: { value: new THREE.Vector2(.634,.54) },
   noiseMap: { value: makeNoise(random) },
 }
+const manager = makeSceneManager(renderer, shared, hud)
 const lake = new THREE.Scene()
 lake.add(makeWater(shared, reflection.texture), makeParticles(shared,random))
 const pine = makePine(random)
@@ -85,6 +87,12 @@ renderer.setAnimationLoop(ms => {
   last = ms
   shared.phase.value.lerp(hud.phase, 1 - Math.exp(-dt * 3))
   shared.time.value += dt
+  if (!manager.render(dt)) renderLake(ms, dt)
+  hud.frame(ms)
+  trackPerformance(ms)
+})
+
+function renderLake(ms, dt) {
   rig.update(shared.time.value, dt)
   pine.position.set(
     1.09 - pine.scale.x + rig.offset.x * 2.8,
@@ -101,6 +109,4 @@ renderer.setAnimationLoop(ms => {
     lastPaint = ms
   }
   renderer.render(lake, rig.camera)
-  hud.frame(ms)
-  trackPerformance(ms)
-})
+}

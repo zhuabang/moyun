@@ -1,3 +1,4 @@
+import { activeSpirit, collection, collectionKey } from '../entities/partner.js'
 import { summon, spirits } from '../systems/summonEngine.js'
 import { brushPad, vortex } from '../gameplay/ink.js'
 import { crest } from './crest.js'
@@ -20,11 +21,6 @@ export function makeScroll() {
   const canvas = find('canvas')
   const pad = brushPad(canvas)
   const input = find('input')
-  const key = 'moyun.collection.v1'
-  function collection() {
-    try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')) }
-    catch { return new Set() }
-  }
   function show(id) {
     for (const section of dialog.querySelectorAll('section')) section.hidden = section.id !== id
     if (!dialog.open) dialog.showModal()
@@ -47,12 +43,23 @@ export function makeScroll() {
       <b>${race} · ${element} · ${rarity}</b>
       <p>${lore}</p>
       <button>${level ? '收入墨卷' : '返回墨卷'}</button>`
+    if (!level) {
+      const equip = document.createElement('button')
+      equip.textContent = activeSpirit().id === spirit.id ? '出戰中' : '設為出戰'
+      equip.onclick = () => {
+        try {
+          localStorage.setItem('moyun.partner',spirit.id)
+          book()
+        } catch { equip.textContent = '無法儲存' }
+      }
+      find('#result').append(equip)
+    }
     show('result')
     find('#result button').onclick = () => {
       if (level) {
         const ids = collection()
         ids.add(spirit.id)
-        try { localStorage.setItem(key,JSON.stringify([...ids])) }
+        try { localStorage.setItem(collectionKey,JSON.stringify([...ids])) }
         catch {
           find('#result small').textContent = '無法儲存，請允許網站儲存資料'
           return
@@ -63,9 +70,10 @@ export function makeScroll() {
   }
   function book() {
     const ids = collection()
+    const selected = activeSpirit()
     const list = spirits.filter(s => ids.has(s.id))
     find('#book').innerHTML = `<h2>墨卷</h2><small>已結緣　${list.length} ／ ${spirits.length}</small>
-      ${list.map(s=>`<button>${crest(s)}${s.name}　·　${s.element}</button>`).join('') || '<p>尚未結緣，試著揮毫引靈。</p>'}`
+      ${list.map(s=>`<button>${crest(s)}${s.name}　·　${s.element}${s.id===selected.id?'　出戰':''}</button>`).join('') || '<p>尚未結緣，試著揮毫引靈。</p>'}`
     find('#book').querySelectorAll('button').forEach((button,i) => {
       button.onclick = () => card(list[i],'')
     })

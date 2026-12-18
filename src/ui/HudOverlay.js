@@ -27,9 +27,10 @@ export function makeHud() {
       <button id="summon"><canvas width="500" height="144" aria-hidden="true"></canvas>
         <span>揮毫引靈</span>
       </button>
+      <button id="enter"><canvas width="500" height="144" aria-hidden="true"></canvas><span>踏入竹溪</span></button>
     </div>`
   document.body.append(hud)
-  brush(hud.querySelector('canvas'))
+  hud.querySelectorAll('canvas').forEach(brush)
   const message = hud.querySelector('output')
   const logo = new Image()
   logo.alt = '墨蘊'
@@ -41,7 +42,10 @@ export function makeHud() {
   hud.querySelector('#hour').onclick = () => {
     hour = (hour+1)%3
     phase.set(0,0,0).setComponent(hour,1)
-    message.textContent = ['深暮','晨霧','夜墨'][hour]
+    notify(['深暮','晨霧','夜墨'][hour])
+  }
+  function notify(text) {
+    message.textContent = text
     clearTimeout(timer)
     timer = setTimeout(() => { message.textContent = '' }, 1300)
   }
@@ -71,7 +75,7 @@ export function makeHud() {
     count = 0
   }
   return {
-    phase,
+    phase, notify,
     get paused() { return scroll.dialog.open },
     frame(ms) {
       if (!visible) return

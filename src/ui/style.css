@@ -89,7 +89,7 @@ button {
   text-align: center;
 }
 
-#summon {
+:is(#summon,#enter) {
   width: clamp(205px, 48vmin, 248px);
   aspect-ratio: 500/144;
   position: relative;
@@ -103,8 +103,8 @@ button {
   transition: transform .2s;
 }
 
-#summon:active { transform: scale(.95); }
-#summon canvas {
+:is(#summon,#enter):active { transform: scale(.95); }
+:is(#summon,#enter) canvas {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -112,7 +112,7 @@ button {
   z-index: -1;
 }
 
-#summon span::before, #summon span::after {
+:is(#summon,#enter) span::before, :is(#summon,#enter) span::after {
   content: '◆';
   vertical-align: middle;
   font-size: .38em;
@@ -235,4 +235,23 @@ section button { padding: 12px 21px; letter-spacing: .15em; border: 1px solid #b
   section { padding: 12px 0; }
   #result svg { margin: 4px auto; }
   #result p { margin: 5px auto; }
+}
+
+.action { bottom: max(4dvh,env(safe-area-inset-bottom)); }
+#enter { margin-top: -4px; }
+#enter canvas { filter: sepia(.6) hue-rotate(325deg); }
+#result button + button { margin-left: 8px; }
+#ink-transition {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0;
+  background: var(--paper),radial-gradient(ellipse,#010a0d 26%,#0b2121 75%,#112425);
+  mask-image: radial-gradient(ellipse,black 40%,#000b 79%,transparent);
+  inset:-25%;
+}
+.exploring main > :not(nav), .exploring #album, .exploring #hour { display: none; }
+.exploring main { z-index: 3; }
+.exploring #fps { color: white; text-shadow: 0 1px 4px #000; background: #09262399; border-radius: 50%; }
+@media (max-height:520px) {
+  .action { display:flex; }
+  #enter { margin:0; }
+  .action output { position:absolute; bottom:100%; left:50%; translate:-50%; }
 }
