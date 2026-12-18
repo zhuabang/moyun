@@ -1,7 +1,416 @@
 [
- {"id":"dragon","name":"青鱗墨龍","race":"龍族","element":"木","rarity":"天品","keywords":["龍","墨龍","青龍"],"radicals":["氵","水","雨"],"lore":"一筆江潮起，青鱗入九霄。","palette":["#145755","#71e5bf"]},
- {"id":"fox","name":"九尾青狐","race":"狐族","element":"水","rarity":"靈品","keywords":["狐","青狐","九尾"],"radicals":["犭","瓜"],"lore":"九尾拂溪月，花間不見蹤。","palette":["#265684","#91e1ff"]},
- {"id":"turtle","name":"玄墨靈龜","race":"玄甲族","element":"土","rarity":"玄品","keywords":["龜","靈龜","玄武"],"radicals":["甲","田"],"lore":"負山眠古渡，萬載聽松風。","palette":["#5e502d","#edcc76"]},
- {"id":"bird","name":"赤羽朱雀","race":"羽族","element":"火","rarity":"天品","keywords":["雀","朱雀","鳳"],"radicals":["火","灬","隹","羽"],"lore":"赤羽燃霞影，長鳴破曉雲。","palette":["#a53522","#ffaf54"]},
- {"id":"bai","name":"白澤幼獸","race":"瑞獸族","element":"金","rarity":"靈品","keywords":["白","澤","白澤"],"radicals":["日","王","金"],"lore":"玉角沾清露，踏雪識千靈。","palette":["#494469","#dabfff"]}
+  {
+    "id": "sparrow",
+    "name": "鈴羽雀",
+    "evolvedName": "金翎鸞",
+    "element": "金",
+    "race": "禽鳥類",
+    "keywords": [
+      "金",
+      "羽",
+      "鳥",
+      "雀",
+      "鈴",
+      "鸞"
+    ],
+    "radicals": [
+      "釒",
+      "钅",
+      "鳥",
+      "鸟",
+      "隹",
+      "羽"
+    ],
+    "size": "small",
+    "evolvedSize": "medium",
+    "movement": "fly",
+    "baseStats": {
+      "hp": 134,
+      "atk": 40,
+      "def": 14,
+      "agi": 39
+    },
+    "palette": [
+      "#CE9220",
+      "#fff7de"
+    ],
+    "appearanceNote": "焦墨短羽，鎏金素銀飛白。",
+    "skills": [
+      {
+        "name": "普攻",
+        "effect": "strike",
+        "power": 1,
+        "cost": 0,
+        "cd": 0
+      },
+      {
+        "name": "金羽急掠",
+        "effect": "rush",
+        "power": 1.4,
+        "cost": 0,
+        "cd": 2
+      },
+      {
+        "name": "鳴鈴振氣",
+        "effect": "bell",
+        "power": 1.85,
+        "cost": 50,
+        "cd": 3
+      }
+    ],
+    "uniqueAbility": "高空掠陣",
+    "ability": "evade",
+    "enemyOnly": false
+  },
+  {
+    "id": "deer",
+    "name": "青芽鹿",
+    "evolvedName": "森角靈鹿",
+    "element": "木",
+    "race": "鹿草類",
+    "keywords": [
+      "木",
+      "艸",
+      "鹿",
+      "林",
+      "森",
+      "草",
+      "芽"
+    ],
+    "radicals": [
+      "艹",
+      "木",
+      "鹿"
+    ],
+    "size": "small",
+    "evolvedSize": "medium",
+    "movement": "land",
+    "baseStats": {
+      "hp": 161,
+      "atk": 33,
+      "def": 20,
+      "agi": 30
+    },
+    "palette": [
+      "#238268",
+      "#a4dc62"
+    ],
+    "appearanceNote": "宣紙米白，濃墨蹄角綻青玉苔綠嫩葉。",
+    "skills": [
+      {
+        "name": "普攻",
+        "effect": "strike",
+        "power": 1,
+        "cost": 0,
+        "cd": 0
+      },
+      {
+        "name": "藤墨纏足",
+        "effect": "bind",
+        "power": 1.12,
+        "cost": 0,
+        "cd": 2
+      },
+      {
+        "name": "生息潤墨",
+        "effect": "heal",
+        "power": 0,
+        "cost": 50,
+        "cd": 3
+      }
+    ],
+    "uniqueAbility": "林間共鳴",
+    "ability": "forest",
+    "enemyOnly": false
+  },
+  {
+    "id": "carp",
+    "name": "墨團鯉",
+    "evolvedName": "硯海幼蛟",
+    "element": "水",
+    "race": "魚蛟類",
+    "keywords": [
+      "水",
+      "氵",
+      "魚",
+      "鯉",
+      "蛟",
+      "海"
+    ],
+    "radicals": [
+      "氵",
+      "魚",
+      "鱼",
+      "水"
+    ],
+    "size": "small",
+    "evolvedSize": "medium",
+    "movement": "water",
+    "baseStats": {
+      "hp": 157,
+      "atk": 36,
+      "def": 18,
+      "agi": 28
+    },
+    "palette": [
+      "#1575ac",
+      "#83e3f8"
+    ],
+    "appearanceNote": "圓潤濃墨，石青湖藍暈染，懸浮墨漣漪。",
+    "skills": [
+      {
+        "name": "普攻",
+        "effect": "strike",
+        "power": 1,
+        "cost": 0,
+        "cd": 0
+      },
+      {
+        "name": "墨浪拍岸",
+        "effect": "wave",
+        "power": 1.27,
+        "cost": 0,
+        "cd": 2
+      },
+      {
+        "name": "水鏡護身",
+        "effect": "guard",
+        "power": 0,
+        "cost": 50,
+        "cd": 3
+      }
+    ],
+    "uniqueAbility": "涉水渡流",
+    "ability": "swim",
+    "enemyOnly": false
+  },
+  {
+    "id": "dog",
+    "name": "炭尾犬",
+    "evolvedName": "赤焰墨犼",
+    "element": "火",
+    "race": "犬類",
+    "keywords": [
+      "火",
+      "犬",
+      "犭",
+      "狗",
+      "狼",
+      "炭",
+      "犼"
+    ],
+    "radicals": [
+      "灬",
+      "犭",
+      "火",
+      "犬"
+    ],
+    "size": "small",
+    "evolvedSize": "medium",
+    "movement": "land",
+    "baseStats": {
+      "hp": 170,
+      "atk": 43,
+      "def": 17,
+      "agi": 33
+    },
+    "palette": [
+      "#C93B2B",
+      "#ff9737"
+    ],
+    "appearanceNote": "濃黑墨毛，硃砂赤紅毛筆火尾。",
+    "skills": [
+      {
+        "name": "普攻",
+        "effect": "strike",
+        "power": 1,
+        "cost": 0,
+        "cd": 0
+      },
+      {
+        "name": "熾爪撲咬",
+        "effect": "claw",
+        "power": 1.5,
+        "cost": 0,
+        "cd": 2
+      },
+      {
+        "name": "熱血投遞",
+        "effect": "throw",
+        "power": 1.95,
+        "cost": 50,
+        "cd": 3
+      }
+    ],
+    "uniqueAbility": "火爆追擊",
+    "ability": "chase",
+    "enemyOnly": false
+  },
+  {
+    "id": "bear",
+    "name": "磐石熊",
+    "evolvedName": "鎮嶽墨羆",
+    "element": "土",
+    "race": "熊獸類",
+    "keywords": [
+      "土",
+      "石",
+      "山",
+      "熊",
+      "磐",
+      "羆"
+    ],
+    "radicals": [
+      "土",
+      "石",
+      "山",
+      "熊"
+    ],
+    "size": "medium",
+    "evolvedSize": "large",
+    "movement": "land",
+    "baseStats": {
+      "hp": 226,
+      "atk": 35,
+      "def": 31,
+      "agi": 15
+    },
+    "palette": [
+      "#b16b24",
+      "#ffd065"
+    ],
+    "appearanceNote": "厚重枯筆焦墨，藤黃赭石山紋甲。",
+    "skills": [
+      {
+        "name": "普攻",
+        "effect": "strike",
+        "power": 1,
+        "cost": 0,
+        "cd": 0
+      },
+      {
+        "name": "崩山重壓",
+        "effect": "crush",
+        "power": 1.32,
+        "cost": 0,
+        "cd": 2
+      },
+      {
+        "name": "墨甲蓄勢",
+        "effect": "armor",
+        "power": 0,
+        "cost": 50,
+        "cd": 3
+      }
+    ],
+    "uniqueAbility": "沉重蜷球",
+    "ability": "bowl",
+    "enemyOnly": false
+  },
+  {
+    "id": "roc",
+    "name": "擒雲鷲",
+    "evolvedName": "吞雲鷲王",
+    "element": "金",
+    "race": "禽鳥類",
+    "keywords": [
+      "鷲"
+    ],
+    "radicals": [
+      "鳥"
+    ],
+    "size": "large",
+    "evolvedSize": "large",
+    "movement": "fly",
+    "baseStats": {
+      "hp": 202,
+      "atk": 32,
+      "def": 16,
+      "agi": 24
+    },
+    "palette": [
+      "#a57932",
+      "#ffdb77"
+    ],
+    "appearanceNote": "鐵羽如刃，鉤爪擒敵。",
+    "skills": [
+      {
+        "name": "普攻",
+        "effect": "strike",
+        "power": 1,
+        "cost": 0,
+        "cd": 0
+      },
+      {
+        "name": "探爪擒拿",
+        "effect": "kidnap",
+        "power": 1,
+        "cost": 0,
+        "cd": 2
+      },
+      {
+        "name": "振翅迴風",
+        "effect": "wave",
+        "power": 1.6,
+        "cost": 50,
+        "cd": 3
+      }
+    ],
+    "uniqueAbility": "誤抓",
+    "ability": "grab",
+    "enemyOnly": true
+  },
+  {
+    "id": "yak",
+    "name": "嶺巖犀",
+    "evolvedName": "撼山巨犀",
+    "element": "土",
+    "race": "犀獸類",
+    "keywords": [
+      "犀"
+    ],
+    "radicals": [
+      "牛"
+    ],
+    "size": "large",
+    "evolvedSize": "large",
+    "movement": "land",
+    "baseStats": {
+      "hp": 234,
+      "atk": 35,
+      "def": 23,
+      "agi": 13
+    },
+    "palette": [
+      "#965c28",
+      "#ffc557"
+    ],
+    "appearanceNote": "赭石重甲，巨角破陣。",
+    "skills": [
+      {
+        "name": "普攻",
+        "effect": "strike",
+        "power": 1,
+        "cost": 0,
+        "cd": 0
+      },
+      {
+        "name": "岩角推撞",
+        "effect": "wave",
+        "power": 1.15,
+        "cost": 0,
+        "cd": 2
+      },
+      {
+        "name": "碎嶺",
+        "effect": "crush",
+        "power": 1.85,
+        "cost": 50,
+        "cd": 3
+      }
+    ],
+    "uniqueAbility": "山嶽",
+    "ability": "stout",
+    "enemyOnly": true
+  }
 ]

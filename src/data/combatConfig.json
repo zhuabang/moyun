@@ -1,0 +1,145 @@
+{
+  "ink": {
+    "initial": 0,
+    "max": 100,
+    "attack": 25,
+    "hit": 10
+  },
+  "order": {
+    "agiWeight": 1,
+    "sizeMod": {
+      "small": 12,
+      "medium": 0,
+      "large": -10
+    }
+  },
+  "formation": [
+    4,
+    9,
+    2,
+    3,
+    5,
+    7,
+    8,
+    1,
+    6
+  ],
+  "teamSize": 3,
+  "damage": {
+    "defenseWeight": 0.55,
+    "minimum": 4,
+    "physical": [
+      "strike",
+      "rush",
+      "claw",
+      "crush",
+      "throw",
+      "kidnap"
+    ]
+  },
+  "chance": {
+    "bind": 0.68,
+    "throw": 0.85,
+    "kidnap": 0.72,
+    "assist": 0.18,
+    "bowl": 0.65,
+    "evade": 0.18,
+    "chase": 0.35,
+    "escape": 0.25
+  },
+  "effects": {
+    "heal": 0.27,
+    "forest": 0.04,
+    "guard": 0.24,
+    "armor": 0.4,
+    "bell": 20,
+    "assist": 0.65,
+    "bowl": 0.75,
+    "stout": 0.85,
+    "rootTurns": 1,
+    "agilityRatio": 1.15,
+    "assistLimit": 2,
+    "impact": {
+      "small": 0.1,
+      "medium": 0.18,
+      "large": 0.25
+    },
+    "reactionLimit": 1,
+    "stunTurns": 1,
+    "guardDuration": 2,
+    "armorDuration": 3,
+    "chasePower": 0.7,
+    "failedLaunchPower": 0.6
+  },
+  "gather": {
+    "base": 0.3,
+    "perExtra": 0.08,
+    "max": 0.6,
+    "fusion": 0.08,
+    "seal": 0.7
+  },
+  "explore": {
+    "speed": 5.5,
+    "swim": 0.58,
+    "ferry": 1.18,
+    "encounterMin": 18,
+    "encounterMax": 40,
+    "streamHalfWidth": 1.55,
+    "bridgeHalfWidth": 1.15
+  },
+  "grid": {
+    "base": 72,
+    "expanded": 94,
+    "size": {
+      "small": 45,
+      "medium": 55,
+      "large": 73
+    }
+  },
+  "encounters": {
+    "wild": [
+      [
+        "carp",
+        "dog",
+        "deer"
+      ],
+      [
+        "sparrow",
+        "bear",
+        "dog"
+      ],
+      [
+        "bear",
+        "carp",
+        "sparrow"
+      ]
+    ],
+    "large": [
+      "roc",
+      "dog",
+      "yak"
+    ],
+    "formation": [
+      3,
+      5,
+      7
+    ],
+    "enemyCells": [
+      8,
+      5,
+      6
+    ],
+    "grabSkill": {
+      "name": "擒墨圍攻",
+      "effect": "kidnap",
+      "power": 1,
+      "cost": 0,
+      "cd": 2
+    },
+    "trial": [
+      "dog",
+      "bear",
+      "deer"
+    ]
+  }
+}

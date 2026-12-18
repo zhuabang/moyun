@@ -27,7 +27,7 @@ export function makeHud() {
       <button id="summon"><canvas width="500" height="144" aria-hidden="true"></canvas>
         <span>揮毫引靈</span>
       </button>
-      <button id="enter"><canvas width="500" height="144" aria-hidden="true"></canvas><span>踏入竹溪</span></button>
+      <button id="enter"><canvas width="500" height="144" aria-hidden="true"></canvas><span>踏查山河</span></button>
     </div>`
   document.body.append(hud)
   hud.querySelectorAll('canvas').forEach(brush)
@@ -54,7 +54,7 @@ export function makeHud() {
   const ctx = paper.getContext('2d')
   for (let i=0;i<3800;i++) {
     const x = Math.random()*256, y = Math.random()*256
-    ctx.strokeStyle = i%2 ? '#40280c17' : '#ffffde38'
+    ctx.strokeStyle = i%2 ? '#40280c0e' : '#ffffde21'
     ctx.beginPath()
     ctx.moveTo(x,y)
     ctx.lineTo(x+Math.random()*8-4,y+Math.random()*6-3)
@@ -75,7 +75,7 @@ export function makeHud() {
     count = 0
   }
   return {
-    phase, notify,
+    phase, notify, seal:scroll.seal, dialog:scroll.dialog,
     get paused() { return scroll.dialog.open },
     frame(ms) {
       if (!visible) return

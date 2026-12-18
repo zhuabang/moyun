@@ -1,69 +1,35 @@
 import * as T from 'three'
 import {paint,billboard,horizontal} from '../scenes/painting.js'
 
-function swordsman(c,path,oval) {
-  const ink='#0c2024'
-  path('M104 170L88 237 72 247 106 247 128 188 149 239 175 244 156 173Z',ink)
-  path('M104 95Q98 157 30 204L74 197 47 217Q125 212 159 178L150 114Z','#173d40',ink,4)
-  path('M114 115Q126 166 86 202L151 189 159 207 170 184 142 107Z','#dfdcc3',ink,3)
-  path('M101 122L74 178 116 149 140 162 165 159 153 119Z',ink)
-  path('M99 104Q81 153 63 169L91 164 133 111Z','#416c68')
-  path('M129 103L148 147 181 160 189 134 152 110Z','#184c4a',ink,4)
-  path('M148 178L242 85 207 135 153 182Z','#eaf6ef',ink,2)
-  path('M168 151L183 169M144 183L172 163',null,'#9a6432',7)
-  oval(125,85,30,33,ink)
-  path('M131 84L154 79 150 102 137 108Z','#ebbe86')
-  path('M143 91L151 88',null,ink,3)
-  path('M150 105Q72 115 58 87L9 118 55 103 20 134 104 114 147 123Z','#b63421')
-  path('M39 90L123 23 216 74Q135 63 39 90Z','#443920',ink,6)
-  path('M36 87Q124 42 216 74Q84 113 36 87Z',ink)
-  for(let i=0;i<21;i++) {
-    const x=47+i*8
-    path('M123 27L'+x+' '+(64+Math.abs(x-150)*.19),null,'#d6ac65',1.9)
-  }
-  path('M36 86Q123 50 215 73',null,'#eac886',4)
-  oval(122,23,9,5,ink)
-}
+import {portrait} from './portraits.js'
+import { stream } from '../scenes/terrain.js'
 
-function familiar(spirit) {
-  const [dark,light] = spirit.palette
-  return paint((c,path,oval)=>{
-    c.shadowBlur=12
-    c.shadowColor=light
-    if(spirit.id==='dragon') {
-      path('M10 167C96 226 117 113 47 129S125 243 166 102',null,dark,29)
-      path('M12 167C96 226 117 113 47 129S125 243 166 102',null,light,5)
-      path('M133 135L110 69 139 80 135 27 176 69 224 34 199 84 246 113 215 138 162 125Z',dark)
-      path('M175 93L205 99 192 107Z','#fff4ac')
-    } else if(spirit.id==='bird') {
-      path('M132 132Q48 87 10 23L29 109 9 91Q26 167 103 159L41 226 112 186 90 239Q164 217 165 144Q240 103 242 15L211 48 206 20 151 117 158 77 184 73 141 57Z',dark,light,3)
-      path('M36 82L121 151 86 139M207 75L147 147',null,light,7)
-    } else if(spirit.id==='turtle') {
-      oval(112,151,89,53,dark)
-      for(const x of [50,152]) oval(x,194,23,14,dark)
-      oval(209,148,32,30,dark)
-      oval(223,142,6,6,light)
-      path('M26 165L193 165M76 161L65 122 111 99 154 122 141 161M65 122L43 123M154 122L173 123',null,light,6)
-    } else {
-      const fox=spirit.id==='fox'
-      if(fox) for(let j=0;j<9;j++) {
-        c.save()
-        c.translate(115,161)
-        c.rotate(j*.27-.7)
-        path('M0 0Q-104 24 -99 -38Q-54 -34 0 0',dark,light,3)
-        c.restore()
-      }
-      else path('M100 117Q39 79 66 18L92 58 104 30 138 111 191 33 190 59 223 15Q230 73 185 121Z',dark,light,4)
-      oval(123,170,61,38,dark)
-      path('M109 130L90 66 144 100 207 66 192 132 152 176Z',fox?dark:'#f5efd7',dark,5)
-      path('M114 120L144 131 138 140ZM183 120L158 131 163 140Z',fox?light:dark)
-      path('M86 174L65 211M150 173L167 209',null,dark,14)
-    }
-  })
+export function wanderer(c,path,oval,withBrush=true) {
+  const ink='#10272a'
+  // 224 units from crown to sole, head height 33.
+  path('M98 172L93 230 78 241 111 241 131 179 144 235 171 241 150 169Z',ink)
+  path('M104 62Q119 115 36 203L71 196 42 219Q111 214 138 170L156 211 178 196 149 67Z','#2D7A78',ink,6)
+  path('M124 60L108 107 131 123 85 203 144 178 170 198 143 99 151 74Z','#f2ead3',ink,4)
+  path('M99 66Q95 127 50 142L94 142 127 74M139 70L169 142 190 118 153 68Z','#21464b',ink,5)
+  path('M105 110L151 105M63 195L105 177',null,'#e8c574',4)
+  path('M114 31Q80 128 24 85Q93 101 103 27Z',ink)
+  oval(128,37,17,17,ink)
+  oval(135,40,10,13,'#f0bf84')
+  oval(117,16,10,10,ink)
+  path('M110 34Q118 7 147 34L128 31 120 57Z',ink)
+  path('M146 53Q83 70 30 40L6 58 33 51 21 69 66 59 146 68Z','#c93b2b')
+  if (withBrush) floatingBrush(c,path)
+}
+function floatingBrush(c,path) {
+  const ink='#10272a'
+  path('M186 142L223 43',null,ink,8)
+  path('M189 134L199 110',null,'#e8c574',9)
+  path('M194 132Q202 149 166 176Q179 156 183 131Z',ink)
 }
 
 export function createPlayer(scene,position) {
-  const hero = billboard(scene,paint(swordsman),2.22)
+  const hero = billboard(scene,paint((c,path,oval)=>wanderer(c,path,oval,false)),2.65)
+  const brush = billboard(scene,paint(floatingBrush),2.65,2.65,4)
   const pet = billboard(scene,null,1.76,1.76,4)
   const aura = billboard(scene,paint((c,p,oval)=>{
     const halo=c.createRadialGradient(128,128,1,128,128,128)
@@ -88,34 +54,38 @@ export function createPlayer(scene,position) {
     ring.geometry=new T.RingGeometry(.46,.5,30)
     return {ghost,ring,life:0}
   })
-  let step=0
+  let step=0,movement,waiting=false
   function equip(spirit) {
     aura.material.color.set(spirit.palette[1])
-    pet.material.map?.dispose()
-    pet.material.map=familiar(spirit)
+    movement=spirit.movement
+    pet.material.map=portrait(spirit).texture
     pet.material.needsUpdate=true
     pet.position.copy(position).add(new T.Vector3(-1,1,1))
   }
-  function update(dt,time,moving,dashing,dive) {
+  function update(dt,time,moving,swimming) {
     const height = Math.abs(position.x)<1.23 && Math.abs(position.z)<2.7 ? .28 : .06
     hero.position.copy(position)
-    hero.position.y=height+(moving?.11*Math.abs(Math.sin(time*12)):0)
+    hero.position.y=height-(swimming?.86:0)+(moving?.11*Math.abs(Math.sin(time*12)):0)
     shadow.position.copy(position)
     shadow.position.y=height
-    if(Math.abs(direction.x)>.02) hero.scale.x=Math.sign(direction.x)*2.22
-    hero.material.rotation = direction.x*-.08+(dashing?-.24*direction.x:0)
+    if(Math.abs(direction.x)>.02) hero.scale.x=Math.sign(direction.x)*2.65
+    hero.material.rotation = direction.x*-.08
+    brush.position.copy(hero.position)
+    brush.position.y+=.22+.14*Math.sin(time*3)
+    brush.scale.x=hero.scale.x
+    brush.material.rotation=.09*Math.sin(time*2)
     step-=dt
-    if ((moving||dashing) && step<=0) {
+    if ((moving||swimming) && step<=0) {
       const t=trail.find(t=>t.life<=0)
       if (t) {
         t.life=.46
         t.ghost.position.copy(hero.position)
         t.ghost.scale.copy(hero.scale)
-        t.strong=dashing
+        t.strong=swimming
         t.ring.position.copy(shadow.position)
-        t.ring.material.color.set(dashing?'#ffffd2':'#35575a')
+        t.ring.material.color.set(swimming?'#ffffd2':'#35575a')
       }
-      step=dashing?.035:.12
+      step=swimming?.035:.12
     }
     for(const t of trail) {
       t.life-=dt
@@ -129,8 +99,24 @@ export function createPlayer(scene,position) {
     target.x+=direction.z*1.52
     target.z-=direction.x*1.52
     target.y=.84+.16*Math.sin(time*3)
-    if (dive) pet.position.copy(dive)
-    else pet.position.lerp(target,1-Math.exp(-dt*5))
+    const onShore=movement==='land'
+    const bank=point=>{
+      if(Math.abs(point.x)<=1.15)return
+      const z=stream(point.x)
+      if(Math.abs(point.z-z)<1.9)point.z=z+(position.z>stream(position.x)?1:-1)*1.9
+    }
+    if(swimming&&onShore&&!waiting)bank(pet.position)
+    if(!swimming&&waiting) {
+      pet.position.copy(position)
+      bank(pet.position)
+    }
+    waiting=swimming&&onShore
+    if (!waiting) {
+      if(onShore){target.y=.15;bank(target)}
+      if(movement==='fly')target.y+=.5
+      pet.position.lerp(target,1-Math.exp(-dt*5))
+    }
+    pet.scale.y=1.76+.1*Math.sin(time*5)
     aura.position.copy(pet.position)
     aura.position.y+=.86
     gold.position.copy(pet.position)

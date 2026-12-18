@@ -1,0 +1,11 @@
+[
+ {"cell":4,"name":"鯤鵬","word":"前","effect":"speed","rate":0.2,"turns":[1,2],"description":"首回行動值 +20%，四位延長至兩回。"},
+ {"cell":9,"name":"朱雀","word":"鬥","effect":"skill","rate":0.18,"uses":[1,2],"description":"各寵首次主動技傷害 +18%，九位前兩次。"},
+ {"cell":2,"name":"九尾狐","word":"在","effect":"status","rate":0.15,"turns":[2,3],"extra":1,"description":"前兩回異常與魅惑命中 +15%，二位三回。全隊首次施加異常延長一回。"},
+ {"cell":3,"name":"青龍","word":"皆","effect":"ink","amount":[20,35],"description":"全隊起始墨氣 +20，三位共 +35。"},
+ {"cell":5,"name":"麒麟","word":"臨","effect":"shield","rate":[0.1,0.15],"turns":[2,3],"description":"開局 10% 生命護盾兩回，五位 15% 三回。"},
+ {"cell":7,"name":"白虎","word":"兵","effect":"power","rate":0.15,"threshold":[0.75,0.6],"description":"對有盾或生命高於 75% 的目標，普攻與物理傷害 +15%，七位門檻為 60%。"},
+ {"cell":8,"name":"朱厭","word":"列","effect":"launch","rate":0.15,"turns":[2,3],"description":"前兩回投遞、綁架與合擊觸發 +15%，八位三回。首次投遞附帶擊退。"},
+ {"cell":1,"name":"玄武","word":"陣","effect":"anchor","shared":2,"extra":1,"description":"全隊共兩次免疫綁架、位移或保齡球，一位另享一次。"},
+ {"cell":6,"name":"九色鹿","word":"者","effect":"cleanse","shared":2,"extra":1,"rate":0.08,"description":"全隊共兩次自動淨化異常並回復 8% 生命，六位另享一次。"}
+]

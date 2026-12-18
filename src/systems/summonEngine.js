@@ -1,35 +1,22 @@
-import spirits from '../data/spirits.json' with { type: 'json' }
-export { spirits }
+import roster from '../data/spirits.json' with {type:'json'}
+import parts from '../data/characters.json' with {type:'json'}
 
-// Normalized stroke coordinates, independent of screen density.
-export function summon(word, strokes, random = Math.random) {
-  const hit = (spirit, level) => ({ spirit, level })
-  const direct = spirits.find(s => s.keywords.includes(word))
-  if (direct) return hit(direct, '直寫感應')
-  const radical = spirits.find(s => s.radicals.some(r => word.includes(r)))
-  if (radical) return hit(radical, '拆字成靈')
-
-  let length = 0, chord = 0, left = 1, right = 0, top = 1, bottom = 0
-  const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y)
-  for (const stroke of strokes) {
-    chord += distance(stroke[0], stroke.at(-1))
-    stroke.forEach(({x,y},i) => {
-      left = Math.min(left,x)
-      right = Math.max(right,x)
-      top = Math.min(top,y)
-      bottom = Math.max(bottom,y)
-      if (i) length += distance(stroke[i-1],stroke[i])
-    })
-  }
-  const area = (right-left)*(bottom-top)
-  if (length > .12) {
-    const curve = 1-chord/length
-    let id = 'bai'
-    if (curve > .72 && area > .06) id = 'turtle'
-    else if (strokes.length >= 7) id = 'fox'
-    else if (area > .24 && curve < .26) id = 'bird'
-    else if (curve > .28 || length > 1.6) id = 'dragon'
-    return hit(spirits.find(s => s.id === id), '筆勢引召')
-  }
-  return hit(spirits[Math.floor(random()*spirits.length)], '天命偶遇')
+export const spirits=roster.filter(s=>!s.enemyOnly)
+const elements={金:'金',釒:'金',钅:'金',木:'木',艹:'木',艸:'木',水:'水',氵:'水',火:'火',灬:'火',土:'土',石:'土',山:'土'}
+function components(char) {
+  if(elements[char])return [elements[char]]
+  return parts[char]?[...parts[char]].flatMap(components):[]
+}
+export function summon(word,random=Math.random) {
+  const pick=list=>list[Math.floor(random()*list.length)]
+  const choose=(element,level)=>({spirit:spirits.find(s=>s.element===element),level})
+  const chars=[...word]
+  const direct=chars.filter(c=>'金木水火土'.includes(c))
+  if(direct.length)return choose(pick(direct),'直寫五行')
+  const pool=chars.flatMap(components)
+  if(pool.length)return choose(pick(pool),'拆字成靈')
+  const family=spirits.filter(s=>[...s.keywords,...s.radicals].some(k=>word.includes(k)||
+    chars.some(c=>parts[c]?.includes(k))))
+  if(family.length)return {spirit:pick(family),level:'種族感應'}
+  return {spirit:pick(spirits),level:'天命偶遇'}
 }

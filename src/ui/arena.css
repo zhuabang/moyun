@@ -1,0 +1,117 @@
+#arena[open] {
+  display:flex; flex-direction:column; align-items:center; overflow:auto;
+  padding: max(10px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));
+  box-sizing:border-box; color:#172d2e;
+  background:var(--paper),radial-gradient(ellipse at 52% 44%,#fff8e7ee,#f2ead3e8 54%,#aac1b5f2);
+}
+#arena::backdrop { background:#f2ead380; }
+#arena > :not(canvas) { flex:none; margin:auto; }
+#arena button { min-height:34px; }
+#arena button:disabled { opacity:.45; }
+#arena button:active { scale:.96; }
+#arena h2 { color:#143935; font-size:25px; margin:6px auto; }
+#arena h3 { margin:12px 0; letter-spacing:.23em; }
+#arena .red { background:var(--cinnabar); color:var(--parchment); }
+.folio { width:min(94vw,410px); }
+.pre-columns { display:grid; gap:8px; }
+.kicker,.camp,.tiny,.rivals { color:#315a57; font-size:12px; line-height:1.8; }
+.kicker { letter-spacing:.22em; }
+.matrix {
+  display:grid; grid-template-columns:repeat(3,var(--pitch)); width:max-content;
+  margin:4px auto; position:relative; border:1px solid #31564e45;
+  background:linear-gradient(114deg,#b8cfbf42,#fff7df80);
+}
+#arena .tile {
+  width:var(--pitch); height:var(--pitch); position:relative; display:grid; place-items:center;
+  border:1px dashed #32564c30; touch-action:none; box-sizing:border-box;
+}
+.tile em { font:12px serif; position:absolute; top:3px; left:4px; color:#3147468c; }
+.tile.blessed { background:#e8c57464; box-shadow:inset 0 0 0 2px #bc8c3e; }
+.tile.picked,.roster .picked { outline:2px solid var(--jade); outline-offset:-3px; }
+.figure { width:var(--size); height:var(--size); position:relative; }
+.figure img { width:100%;height:100%; display:block; -webkit-user-drag:none; pointer-events:none; }
+.roster { display:flex; justify-content:center; flex-wrap:wrap; gap:3px; margin:4px auto; }
+.roster button { width:61px; padding:4px 1px; font-size:11px; background:#f2ead370; }
+.roster img { display:block; margin:auto; width:42px; }
+.words { display:grid; grid-template-columns:repeat(3,1fr); margin:auto; max-width:352px; gap:4px; }
+.words button { font-size:12px; border:1px solid #1943404f; border-radius:3px; background:#fffbeb60; }
+.words button.chosen { background:var(--jade); color:#fff6de; }
+.words b { font-size:17px; margin-left:5px; color:#bb3b29; }
+.chosen b { color:var(--gold); }
+.rule { font-size:13px; margin:10px auto; min-height:38px; max-width:320px; }
+.folio label { font-size:13px; }
+.folio input { accent-color:var(--jade); }
+.commands,.skills,.battle-bar,.queue { display:flex; align-items:center; justify-content:center; gap:8px; }
+.commands button,.summary button,.battle-bar button,.skills button {
+  background:var(--jade); color:var(--parchment); padding:9px 17px; border:1px solid var(--gold);
+  border-radius:2px; letter-spacing:.08em;
+}
+.commands { margin-top:10px; }
+.duel { width:min(100%,820px); }
+.battle-bar { justify-content:space-between; margin:0 auto 4px; width:min(94vw,540px); }
+.battle-bar button { font-size:13px; padding:6px 14px; }
+.queue { font-size:11px; gap:4px; color:#786842; min-height:32px; }
+.queue img { width:24px; vertical-align:middle; }
+.queue span { border-bottom:2px solid var(--jade); }
+.queue span.foe { border-color:var(--cinnabar); }
+.fields { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.camp { letter-spacing:.23em; }
+.unit { display:grid; place-items:center; position:relative; cursor:pointer; }
+.unit[hidden] { display:none; }
+.unit::before { content:''; position:absolute; inset:0; border-radius:50%; }
+.unit.current::before { background:radial-gradient(#fbe087,transparent 71%); box-shadow:0 0 0 2px #ba8e36; }
+.unit.target::before { border:2px solid var(--cinnabar); transform:scaleX(1.09) rotate(-9deg); }
+.unit .hp,.unit .qi { height:4px; justify-self:start; background:var(--jade); border-radius:2px; }
+.unit .qi { background:#bd8535; height:3px; }
+[data-side="1"] .hp { background:var(--cinnabar); }
+.log { padding:7px 0; font-size:14px; font-weight:bold; }
+.skills { min-height:54px; gap:4px; }
+.skills button { width:min(31vw,140px); padding:5px 2px; font-size:14px; }
+.skills small { display:block; font-size:11px; letter-spacing:.05em; }
+.route { position:fixed; inset:0; width:100vw;height:100dvh; pointer-events:none; z-index:9; }
+.stamp {
+  position:absolute; top:-14px; right:-6px; transform:rotate(6deg); z-index:14; font-size:19px;
+  padding:1px 5px; border:2px double var(--parchment); border-radius:2px;
+  color:var(--parchment); background:var(--cinnabar); box-shadow:0 0 0 1px var(--cinnabar);
+}
+.summary .beast { width:min(48vw,180px); }
+.summary button { display:block; margin:14px auto; }
+.invocation canvas { width:min(90vw,70dvh,430px); aspect-ratio:1; }
+@media(min-width:640px) {
+  .fields { flex-direction:row-reverse; justify-content:center; gap:5vw; }
+  .pre-columns { grid-template-columns:1fr 1fr; align-items:center; }
+  #arena .folio { width:min(96vw,790px); }
+}
+@media(max-height:540px) and (min-width:640px) {
+  .battle-bar { position:absolute; left:0; right:0; top:2px; max-width:none; }
+  .battle-bar strong { display:none; }
+  .queue { height:26px; min-height:26px; }
+  .fields { gap:3vw; }
+  .camp { line-height:1.1; font-size:11px; }
+  .log { padding:2px; }
+  .skills { min-height:42px; }
+}
+
+/* Reserve room for commands without scaling a unit's artwork. */
+@media (min-width:640px) and (max-height:440px) {
+  #arena[open]:has(.duel) { padding-block:0; }
+  .duel .matrix { margin:0; }
+  .duel .tile { min-height:0; }
+  .duel .camp { display:none; }
+  .duel .queue { min-height:35px; }
+  .duel .log { line-height:17px; font-size:13px; padding:2px 0; }
+  .duel .skills button { padding:2px; font-size:13px; }
+  .duel .skills { min-height:40px; }
+  .duel .battle-bar { top:0; width:94vw; max-width:94vw; }
+  .duel .battle-bar button { min-height:28px; padding:4px 14px; }
+}
+@media(max-width:639px) and (max-height:799px) {
+  .duel .camp { display:none; }
+  .duel .fields { gap:3px; }
+  .duel .queue { min-height:26px; }
+  .duel .log { padding:2px; }
+  .duel .skills { min-height:45px; }
+  .duel .matrix { margin:0; }
+  .duel .battle-bar { margin:0 auto; }
+  #arena[open]:has(.duel) { padding-block:2px; }
+}

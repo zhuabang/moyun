@@ -1,0 +1,27 @@
+#village {
+  position:fixed; inset:0; isolation:isolate; touch-action:none;
+  color:#ffedbd; --base:max(18px,env(safe-area-inset-bottom));
+  background:linear-gradient(#0a2a30a1,transparent 22% 73%,#0b273774),radial-gradient(ellipse,transparent 50%,#071e2457);
+}
+#village button { font-weight:700; text-shadow:0 1px 4px #031512; }
+#back {
+  position:absolute; left:max(14px,env(safe-area-inset-left)); top:max(4dvh,env(safe-area-inset-top));
+  padding:12px 16px; font-size:14px;
+  background:linear-gradient(105deg,transparent,#102725da 8% 89%,transparent);
+}
+#stick {
+  position:absolute; width:104px; height:104px; border-radius:50%; translate:-50% -50%;
+  background:#19343342; border:2px solid #143b3690; box-shadow:inset 0 0 14px #fff5ce80;
+  pointer-events:none;
+}
+#stick i { position:absolute; inset:33%; border-radius:50%; background:#173737b0; border:1px solid #fffa; }
+#practice,#travel,#map {
+  position:absolute; background:var(--paper),#102f32dc; border:1px solid #e8c574ae;
+  color:#f2ead3; letter-spacing:.1em;
+}
+#practice { top:max(4dvh,env(safe-area-inset-top)); right:calc(4vw + 56px); padding:11px; }
+#map { left:max(18px,env(safe-area-inset-left)); top:calc(max(4dvh,env(safe-area-inset-top)) + 50px);
+  text-align:center; font-size:12px; padding:4px; pointer-events:none; }
+#map canvas { width:clamp(72px,13vmin,104px); display:block; }
+#travel { bottom:var(--base); left:50%; translate:-50%; padding:12px 16px; white-space:nowrap; font-size:14px; pointer-events:none; }
+#travel strong { color:#e8c574; }

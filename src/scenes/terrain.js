@@ -2,7 +2,7 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { paint, horizontal, cottage, bamboo } from './painting.js'
 
-const stream = x => .21*x+Math.sin(x*.48)*.66
+export const stream = x => .21*x+Math.sin(x*.48)*.66
 const road = z => Math.sin(z*.44)*Math.min(1.6,Math.abs(z)*.14)
 const houses = [[-4,-4,5],[3.8,-6,5.8],[11,6,6],[-13,3,5],[-8,-13,6],[8,14,6],[15,-8,5],[-15,14,6]]
 function ground(c,path,oval,trees) {
@@ -116,7 +116,7 @@ export function terrain(scene,shared,focus) {
   rand(238)
 
   const water = horizontal(scene,new T.ShaderMaterial({
-    uniforms:shared,
+    uniforms:{...shared,bank:{value:null}},
     vertexShader:`
       varying vec2 p;
       void main(){
@@ -127,7 +127,7 @@ export function terrain(scene,shared,focus) {
       varying vec2 p;
       uniform float time;
       uniform vec3 phase;
-      uniform sampler2D noiseMap;
+      uniform sampler2D noiseMap,bank;
       void main(){
         float v=p.y-.21*p.x-.66*sin(.48*p.x);
         vec2 uv=vec2(p.x,v);
@@ -137,6 +137,9 @@ export function terrain(scene,shared,focus) {
         if(edge>1.55)discard;
         vec3 col=mix(vec3(.12,.35,.34),vec3(.52,.79,.73),a+b*.28);
         float shine=texture2D(noiseMap,uv*vec2(.11,.79)+vec2(.026,-.14)*time).r;
+        vec2 reflection=p+vec2(.28*(b-.5),sign(v)*(3.14-2.*abs(v))+.42*(shine-.5));
+        vec3 pigment=texture2D(bank,.5+reflection*vec2(1.,-1.)/64.).rgb;
+        col=mix(col,pigment*vec3(.73,.88,.86),smoothstep(.16,1.44,edge)*.46);
         col+=smoothstep(.59,.77,shine)*vec3(.45,.45,.32);
         col*=1.-.42*smoothstep(1.,1.5,edge);
         col+=vec3(.88,.80,.56)*(smoothstep(.88,.99,b)*a+smoothstep(1.45,1.55,edge)*.52);
@@ -154,6 +157,7 @@ export function terrain(scene,shared,focus) {
   for (const x of [-4.8,4.8]) for(let i=0;i<9;i++)
     trees.push([x+rand()*1.7-.85,1.2+rand()*2,2.25,2.2+rand()*3,(rand()-.5)*.5])
   const map=paint((c,path,oval)=>ground(c,path,oval,trees),2048)
+  water.material.uniforms.bank.value=map
   const floor=horizontal(scene,new T.MeshBasicMaterial({map}),64)
   const leaves=grove(scene,paint(bamboo,512),trees,shared.time,focus,true)
   const walls=grove(scene,paint(cottage,512),houses.map(([x,z,w])=>[x,z,w,w*.73]),shared.time,focus,false)

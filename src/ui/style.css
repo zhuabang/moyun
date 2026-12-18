@@ -255,3 +255,20 @@ section button { padding: 12px 21px; letter-spacing: .15em; border: 1px solid #b
   #enter { margin:0; }
   .action output { position:absolute; bottom:100%; left:50%; translate:-50%; }
 }
+
+:root { --parchment:#f2ead3; --jade:#2d7a78; --mint:#7ac7b8; --gold:#e8c574; --cinnabar:#c93b2b; }
+dialog { background:var(--paper),#081e22ec; color:var(--parchment); overflow-y:auto; }
+#result .beast { width:min(48vw,24dvh); display:block; margin:auto; }
+#result p { margin:14px; font-size:14px; letter-spacing:.04em; }
+#result button,#cast { background:var(--cinnabar); }
+#book { width:min(90vw,460px); overflow-wrap:anywhere; }
+#book h2 { font-size:24px; }
+#book .beast { width:54px; margin-right:12px; }
+#book .tabs { display:flex; justify-content:center; }
+#book .tabs button { margin:8px 0; }
+#book .tabs button[aria-pressed=true] { color:var(--parchment);background:var(--jade); }
+#book p { color:var(--parchment); line-height:2; margin:10px; }
+.letters button { padding:4px 10px; font-size:18px; }
+.letters { min-height:34px; }
+body[data-unsaved] dialog::after { content:'儲存空間無法使用，紀錄僅保留至重新整理'; color:var(--gold); }
+@media(max-height:510px) { .paper { grid-row:1/6; } }

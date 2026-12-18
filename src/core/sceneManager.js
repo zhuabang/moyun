@@ -14,8 +14,8 @@ export function makeSceneManager(renderer, shared, hud) {
     curtain.style.pointerEvents = 'auto'
     try {
       if (enter && !village) {
-        const { createVillage } = await import('../scenes/villageScene.js')
-        village = createVillage(shared, () => switchScene(false))
+        const { createExplore } = await import('../scenes/exploreScene.js')
+        village = createExplore(shared, () => switchScene(false),hud)
       }
       const bloom = [
         { transform:'scale(0) rotate(-12deg)', opacity:0 },
@@ -32,7 +32,7 @@ export function makeSceneManager(renderer, shared, hud) {
       active = false
       document.body.classList.remove('exploring')
       village?.leave()
-      hud.notify('未能進入竹溪，請重新整理')
+      hud.notify('未能進入溪谷，請重新整理')
     } finally {
       curtain.getAnimations().forEach(a => a.cancel())
       document.querySelector('main').inert = false
